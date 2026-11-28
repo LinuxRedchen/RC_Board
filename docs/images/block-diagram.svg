@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="604" viewBox="0 0 960 604" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif">
+  <defs>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c2822c"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b6fd4"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="604" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="40" y="38" font-size="17" font-weight="600" fill="#1f2937">天工芯锐 ESP32 RC 一代 V1.2 · 功能框图</text>
+  <text x="920" y="38" font-size="11" fill="#94a3b8" text-anchor="end">依据原理图整理，逐脚定义见 docs/pinout.md</text>
+  <line x1="40" y1="50" x2="920" y2="50" stroke="#e6ecf3" stroke-width="1"/>
+
+  <!-- ============ 电源 ============ -->
+  <rect x="30" y="64" width="270" height="276" rx="10" fill="#fffaf3" stroke="#eeddc4" stroke-width="1.2"/>
+  <text x="46" y="86" font-size="12.5" font-weight="600" fill="#a4650f">电源：5 条轨</text>
+
+  <rect x="46" y="94" width="238" height="28" rx="6" fill="#ffffff" stroke="#e8cfa8"/>
+  <text x="165" y="112" font-size="11" fill="#1f2937" text-anchor="middle">Type-C VBUS　5 V 输入</text>
+
+  <!-- VBUS 干线 -->
+  <line x1="56" y1="122" x2="56" y2="262" stroke="#c2822c" stroke-width="1.8"/>
+
+  <line x1="56" y1="140" x2="86" y2="140" stroke="#c2822c" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+  <rect x="88" y="126" width="92" height="28" rx="6" fill="#ffffff" stroke="#e8cfa8"/>
+  <text x="134" y="144" font-size="10" fill="#1f2937" text-anchor="middle">MP28167</text>
+  <rect x="184" y="126" width="100" height="28" rx="6" fill="#fff3dd" stroke="#e8cfa8"/>
+  <text x="234" y="144" font-size="10.5" font-weight="600" fill="#8a5310" text-anchor="middle">DC+5V</text>
+
+  <line x1="56" y1="176" x2="86" y2="176" stroke="#c2822c" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+  <rect x="88" y="162" width="92" height="28" rx="6" fill="#ffffff" stroke="#e8cfa8"/>
+  <text x="134" y="180" font-size="10" fill="#1f2937" text-anchor="middle">SY8120B</text>
+  <rect x="184" y="162" width="100" height="28" rx="6" fill="#fff3dd" stroke="#e8cfa8"/>
+  <text x="234" y="180" font-size="10.5" font-weight="600" fill="#8a5310" text-anchor="middle">DC3V3</text>
+
+  <line x1="56" y1="212" x2="86" y2="212" stroke="#c2822c" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+  <rect x="88" y="198" width="92" height="28" rx="6" fill="#ffffff" stroke="#e8cfa8"/>
+  <text x="134" y="216" font-size="10" fill="#1f2937" text-anchor="middle">ME6217</text>
+  <rect x="184" y="198" width="100" height="28" rx="6" fill="#fff3dd" stroke="#e8cfa8"/>
+  <text x="234" y="216" font-size="10.5" font-weight="600" fill="#8a5310" text-anchor="middle">3V3</text>
+
+  <!-- IP5306 支路 -->
+  <line x1="56" y1="262" x2="86" y2="262" stroke="#c2822c" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+  <rect x="88" y="248" width="196" height="34" rx="6" fill="#ffffff" stroke="#e8cfa8"/>
+  <text x="186" y="261" font-size="10" fill="#1f2937" text-anchor="middle">IP5306-CK 充放电管理</text>
+  <text x="186" y="274" font-size="9" fill="#9a7c52" text-anchor="middle">USB5V / VBAT / VOUT5V</text>
+
+  <text x="46" y="300" font-size="9.5" fill="#9a7c52">VBUS 经 F1(PTC) + D5 进 IP5306；VOUT5V 再经</text>
+  <text x="46" y="316" font-size="9.5" fill="#9a7c52">AMS1117 得 AMS3V3，三路 3V3 在 Q1 汇合</text>
+
+  <!-- 供电到主控 -->
+  <line x1="300" y1="240" x2="354" y2="240" stroke="#c2822c" stroke-width="2.4" marker-end="url(#arrowAmber)"/>
+  <text x="304" y="231" font-size="9.5" fill="#a4650f">3V3_ESP32</text>
+
+  <!-- ============ 主控 ============ -->
+  <rect x="360" y="190" width="240" height="160" rx="12" fill="#f0fbf8" stroke="#9ed3c6" stroke-width="1.4"/>
+  <text x="480" y="220" font-size="14.5" font-weight="600" fill="#0f5f52" text-anchor="middle">ESP32-S3 模组　U2</text>
+  <text x="480" y="241" font-size="10.5" fill="#4b7069" text-anchor="middle">41 脚 · 原生 USB（IO19 / IO20）</text>
+
+  <rect x="378" y="254" width="96" height="28" rx="14" fill="#ffffff" stroke="#b9ded4"/>
+  <text x="426" y="272" font-size="10.5" fill="#0f5f52" text-anchor="middle">CH343P 串口</text>
+  <rect x="486" y="254" width="96" height="28" rx="14" fill="#ffffff" stroke="#b9ded4"/>
+  <text x="534" y="272" font-size="10.5" fill="#0f5f52" text-anchor="middle">BOOT / EN</text>
+
+  <text x="480" y="304" font-size="10" fill="#4b7069" text-anchor="middle">4 层板　1.6 mm　1 oz 铜　沉金</text>
+  <text x="480" y="324" font-size="10" fill="#94a3b8" text-anchor="middle">IO0 / 45 / 46 / 47 / 48 为 Strapping 脚</text>
+
+  <!-- ============ 右侧 ============ -->
+  <rect x="700" y="64" width="220" height="104" rx="10" fill="#f4f8ff" stroke="#c8dafb" stroke-width="1.2"/>
+  <text x="716" y="86" font-size="12" font-weight="600" fill="#1e4e9c">USB</text>
+  <text x="716" y="108" font-size="10.5" fill="#374151">DBG　Type-C → CH343P</text>
+  <text x="716" y="126" font-size="10.5" fill="#374151">OTG　Type-C → 原生 USB</text>
+  <text x="716" y="144" font-size="10.5" fill="#374151">手柄口 USB-A　SY6280 限流</text>
+
+  <rect x="700" y="186" width="220" height="130" rx="10" fill="#f4f8ff" stroke="#c8dafb" stroke-width="1.2"/>
+  <text x="716" y="208" font-size="12" font-weight="600" fill="#1e4e9c">8 × 功能接口</text>
+  <text x="716" y="228" font-size="10.5" fill="#374151">FIRE · SOIL · DHT11 · EXTRA</text>
+  <text x="716" y="243" font-size="9.5" fill="#6b7280">　4 针，3V3 供电</text>
+  <text x="716" y="264" font-size="10.5" fill="#374151">STEER · DEV1 · DEV2</text>
+  <text x="716" y="279" font-size="9.5" fill="#6b7280">　3 针，DC+5V 供电</text>
+  <text x="716" y="300" font-size="10.5" fill="#374151">RELAY　2 针</text>
+
+  <rect x="700" y="334" width="220" height="96" rx="10" fill="#f4f8ff" stroke="#c8dafb" stroke-width="1.2"/>
+  <text x="716" y="356" font-size="12" font-weight="600" fill="#1e4e9c">总线与显示</text>
+  <text x="716" y="378" font-size="10.5" fill="#374151">I²C　H9 → IO3 / IO7</text>
+  <text x="716" y="396" font-size="10.5" fill="#374151">SPI 屏　H3　8 针</text>
+  <text x="716" y="414" font-size="10.5" fill="#374151">光耦　EL3H7C × 2</text>
+
+  <rect x="700" y="448" width="220" height="86" rx="10" fill="#f4f8ff" stroke="#c8dafb" stroke-width="1.2"/>
+  <text x="716" y="470" font-size="12" font-weight="600" fill="#1e4e9c">扩展排针</text>
+  <text x="716" y="490" font-size="10.5" fill="#374151">U20 1×12　U21 1×11</text>
+  <text x="716" y="506" font-size="10.5" fill="#374151">U13 1×11</text>
+  <text x="716" y="522" font-size="10.5" fill="#374151">H2 / H5 / H6　电源排针</text>
+
+  <!-- 主控到右侧干线 -->
+  <g stroke="#3b6fd4" stroke-width="1.8" fill="none">
+    <path d="M 600 240 L 650 240"/>
+    <path d="M 600 300 L 650 300"/>
+    <path d="M 650 116 L 650 492"/>
+  </g>
+  <g stroke="#3b6fd4" stroke-width="1.8" fill="none" marker-end="url(#arrowBlue)">
+    <path d="M 650 116 L 694 116"/>
+    <path d="M 650 240 L 694 240"/>
+    <path d="M 650 382 L 694 382"/>
+    <path d="M 650 492 L 694 492"/>
+  </g>
+  <circle cx="650" cy="240" r="3" fill="#3b6fd4"/>
+  <circle cx="650" cy="300" r="3" fill="#3b6fd4"/>
+
+  <!-- ============ 指示灯 ============ -->
+  <rect x="30" y="352" width="270" height="122" rx="10" fill="#fffaf3" stroke="#eeddc4" stroke-width="1.2"/>
+  <text x="46" y="374" font-size="12" font-weight="600" fill="#a4650f">6 × 电源指示 LED</text>
+  <g font-size="10" fill="#374151">
+    <circle cx="50" cy="392" r="3" fill="#e6b45c"/><text x="62" y="396">低电量</text>
+    <circle cx="150" cy="392" r="3" fill="#e6b45c"/><text x="162" y="396">电池电源</text>
+    <circle cx="50" cy="414" r="3" fill="#e6b45c"/><text x="62" y="418">工作电源</text>
+    <circle cx="150" cy="414" r="3" fill="#e6b45c"/><text x="162" y="418">外供电 5V</text>
+    <circle cx="50" cy="436" r="3" fill="#e6b45c"/><text x="62" y="440">电源</text>
+    <circle cx="150" cy="436" r="3" fill="#e6b45c"/><text x="162" y="440">外供电 3V</text>
+  </g>
+  <text x="46" y="462" font-size="9.5" fill="#9a7c52">纯硬件电平指示，不占 GPIO</text>
+
+  <!-- ============ 按键 ============ -->
+  <rect x="30" y="490" width="270" height="74" rx="10" fill="#f7f9fc" stroke="#dbe3ec" stroke-width="1.2"/>
+  <text x="46" y="512" font-size="12" font-weight="600" fill="#334155">按键与开关</text>
+  <text x="46" y="532" font-size="10.5" fill="#374151">BOOT(SW3)　复位(EN1)　电源键(SW6)</text>
+  <text x="46" y="550" font-size="10.5" fill="#374151">用户键 SW4/SW5/SW7/SW8 → IO5/6/14/4</text>
+
+  <!-- 主控到按键 -->
+  <path d="M 460 350 L 460 527 L 304 527" stroke="#3b6fd4" stroke-width="1.8" fill="none" marker-end="url(#arrowBlue)"/>
+
+  <!-- 图例 -->
+  <g font-size="10.5" fill="#64748b">
+    <line x1="40" y1="584" x2="68" y2="584" stroke="#c2822c" stroke-width="2.4"/>
+    <text x="76" y="588">供电</text>
+    <line x1="120" y1="584" x2="148" y2="584" stroke="#3b6fd4" stroke-width="1.8"/>
+    <text x="156" y="588">信号</text>
+    <text x="600" y="588">天工芯锐 · 26 赛季 · CERN-OHL-W-2.0</text>
+  </g>
+</svg>

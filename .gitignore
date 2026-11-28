@@ -1,0 +1,27 @@
+# ---- 系统 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 立创EDA / 临时文件 ----
+*.epro2.bak
+*_backup*
+~$*
+*.tmp
+*.log
+*.autosave
+
+# ---- 固件构建 ----
+.pio/
+.pioenvs/
+.piolibdeps/
+.vscode/
+*.bin
+*.elf
+*.map
+!firmware/**/release/*.bin
+
+# ---- 压缩包（发布产物请走 Release，不入库） ----
+*.7z
+*.rar
+# Gerber 打包件按需入库，默认保留

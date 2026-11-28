@@ -1,0 +1,38 @@
+# 统一换行符：仓库内文本一律 LF，避免 Windows 克隆后 CRLF 污染 diff
+* text=auto eol=lf
+
+# ---- 二进制 / 生产文件：禁止任何换行符转换 ----
+# Gerber、钻孔、坐标文件一旦被当作文本转换，行尾会变成 CRLF，
+# 部分 CAM 工具与校验和会因此报错，务必按 binary 处理。
+*.GTL binary
+*.GBL binary
+*.GTO binary
+*.GBO binary
+*.GTS binary
+*.GBS binary
+*.GTP binary
+*.GKO binary
+*.GDL binary
+*.GDD binary
+*.G1   binary
+*.G2   binary
+*.DRL  binary
+*.zip  binary
+*.7z   binary
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.step binary
+*.stp  binary
+*.epro2 binary
+
+# ---- 图片与 PDF 的 diff 无意义，标记为二进制便于 GitHub 显示 ----
+docs/images/*.png binary
+docs/images/*.jpg binary
+
+# ---- 脚本换行符 ----
+*.py text eol=lf
+*.sh text eol=lf
+*.cpp text eol=lf
+*.h   text eol=lf
+*.md  text eol=lf

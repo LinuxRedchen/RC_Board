@@ -1,0 +1,34 @@
+CERN Open Hardware Licence Version 2 - Weakly Reciprocal (CERN-OHL-W-2.0)
+
+Copyright (c) 2026 天工芯锐 (TianGong XinRui) / 孙红晨 (RedChen) and contributors.
+
+This source describes Open Hardware and is licensed under the CERN-OHL-W v2.
+
+You may redistribute and modify this source and make products using it under
+the terms of the CERN-OHL-W v2 (https://ohwr.org/cern_ohl_w_v2.txt).
+
+This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING
+OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE.
+Please see the CERN-OHL-W v2 for applicable conditions.
+
+Source location: <填入你的 GitHub 仓库地址>
+
+--------------------------------------------------------------------------------
+说明（中文）
+
+1. 本仓库的硬件设计文件（原理图、PCB、BOM、结构文件、Gerber）采用
+   CERN-OHL-W-2.0 许可：可以自由复刻、修改、量产与销售，但
+   - 必须保留上述版权与许可声明；
+   - 对硬件设计的修改必须以同样许可公开（弱互惠：仅硬件本体，不传染整车固件）。
+
+2. 固件与脚本单独采用 MIT 许可，见 LICENSE-CODE。
+   文档与图片采用 CC BY 4.0。
+
+3. 上述为许可声明与摘要，不构成完整许可条款。
+   正式发布前请从官方地址下载许可全文并覆盖本文件：
+
+     https://ohwr.org/cern_ohl_w_v2.txt
+     （备用：https://gitlab.com/ohwr/project/cernohl/-/raw/master/legal/CERN-OHL-W-2.0.txt）
+
+   同时建议在仓库根目录保留一份 NOTICE，列明原始作者与修改者。
+--------------------------------------------------------------------------------
