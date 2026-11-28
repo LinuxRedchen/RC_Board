@@ -91,5 +91,5 @@ echo
 ok "仓库地址：${URL%.git}"
 echo
 echo "接下来："
-echo "  1) 仓库页 About 填 Description 与 Topics（见 docs/release-checklist.md）"
-echo "  2) 发首个 Release：tools/release.sh"
+echo "  1) 仓库页 About 填 Description 与 Topics（建议值见 ESP32 板卡 docs/release-checklist.md）"
+echo "  2) 发布板卡 Release：tools/release.sh <系列>/<板卡>"

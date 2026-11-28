@@ -1,6 +1,8 @@
-# 开源发布检查清单
+[← 板卡说明](../README.md) · [ESP32RC-V1.2](../)
 
-照着走一遍，仓库就是「能给别人看、别人能复刻」的状态。
+# 本板开源发布检查清单
+
+照着走一遍，这块板就是「能给别人看、别人能复刻」的状态。仓库级结构见 [`../../../docs/repo-structure.md`](../../../docs/repo-structure.md)。
 
 ---
 
@@ -42,8 +44,8 @@
 
 仍需你确认：
 
-- [x] `LICENSE` 中 `Source location` 已填入仓库地址
-- [ ] `LICENSE` 用 CERN 官方全文覆盖（当前为许可声明 + 中文摘要，见文件内说明）
+- [x] 根目录 `LICENSE` 中 `Source location` 已填入仓库地址
+- [ ] 根目录 [`LICENSE`](../../../LICENSE) 用 CERN 官方全文覆盖（当前为许可声明 + 中文摘要，见文件内说明）
 - [ ] `STEERIO / RELAYIO` 用万用表/示波器实测，确定是 `IO1/IO2` 还是 `IO17/IO21`
 - [ ] `H3` 屏口 8 个信号名实测（尤其 `IO7` 是否为 BLK）
 - [ ] 板卡重量补进 `docs/hardware.md`（尺寸与孔位已从 Gerber 取得，无需再量）
@@ -70,9 +72,11 @@
 
 - [x] 本地 `git init -b main` 并完成首次提交
 - [x] 推送 `main` 到远端
-- [x] `LICENSE` 的 `Source location` 填入仓库地址
+- [x] 根目录 `LICENSE` 的 `Source location` 填入仓库地址
 
 ### D2. 后续改板后推送
+
+在**仓库根目录**执行：
 
 ```bash
 tools/publish.sh LinuxRedchen/RC_Board
@@ -85,12 +89,14 @@ tools/publish.sh LinuxRedchen/RC_Board
 
 ### D3. 发版
 
+在**仓库根目录**执行，第一个参数是板卡路径：
+
 ```bash
-tools/release.sh --dry-run    # 先看会做什么
-tools/release.sh              # 真发
+tools/release.sh ESP32/ESP32RC-V1.2 --dry-run   # 先看会做什么
+tools/release.sh ESP32/ESP32RC-V1.2             # 真发
 ```
 
-脚本会做：从 `CHANGELOG.md` 抽当前版本的说明 → 打 annotated tag → 推 tag → 用 `gh` 建 Release 并挂上 Gerber 与原理图 PDF。
+脚本会做：从该板 `CHANGELOG.md` 抽当前版本小节 → 打 annotated tag（`esp32rc-v1.2`，板名前缀避免多板撞车）→ 推 tag → 用 `gh` 建 Release 并挂上 Gerber 与原理图 PDF。
 没装 `gh` 时会打印安装命令和纯网页的操作步骤，照着点也行。
 
 ### 手动命令（脚本不好用时的兜底）
@@ -99,13 +105,14 @@ tools/release.sh              # 真发
 git ls-remote --get-url origin
 git push -u origin main
 
-git tag -a v1.2 -m "Release v1.2"
-git push origin v1.2
-gh release create v1.2 \
-  hardware/pcb/ESP32RC-V1.2-Gerber.zip \
-  hardware/schematic/schematic-V1.2.pdf \
-  --title "V1.2 首版开源" \
-  --notes-file CHANGELOG.md
+TAG=esp32rc-v1.2
+git tag -a $TAG -m "Release $TAG"
+git push origin $TAG
+gh release create $TAG \
+  ESP32/ESP32RC-V1.2/hardware/pcb/ESP32RC-V1.2-Gerber.zip \
+  ESP32/ESP32RC-V1.2/hardware/schematic/schematic-V1.2.pdf \
+  --title "ESP32RC-V1.2 首版开源" \
+  --notes-file ESP32/ESP32RC-V1.2/CHANGELOG.md
 ```
 
 ### 仓库设置
@@ -115,7 +122,7 @@ gh release create v1.2 \
 | Description | Open hardware: ESP32-S3 based RC mainboard for competition robots, dual battery, 5 power rails, 8 IO ports, 99×65 mm 4-layer PCB. |
 | Topics | `esp32` `esp32-s3` `open-hardware` `easyeda` `pcb` `robot` `rc-car` `cern-ohl` |
 | License | 选 `View license`（自定义），因为硬件/固件双许可 |
-| Releases | `V1.2`，附 Gerber ZIP + 原理图 PDF 作为产物 |
+| Releases | tag `esp32rc-v1.2`，附 Gerber ZIP + 原理图 PDF 作为产物 |
 
 ---
 

@@ -29,4 +29,4 @@ pio device monitor
 - 注意 `PIN_BTN_K2` 与 `PIN_DEV1` 都是 `IO6`，插 DEV1 设备时按键会跟着跳。
 - 想验证排针焊接质量：取消 `board_pins.h` 末尾 `// #define TEST_HEADER_GPIO` 的注释，
   用示波器或 LED 逐脚点检 `U20`。**接外设时请务必关掉**。
-- 固件采用 MIT 许可（见仓库根目录 `LICENSE-CODE`）。
+- 固件采用 MIT 许可（见仓库根目录 [`LICENSE-CODE`](../../../LICENSE-CODE)）。

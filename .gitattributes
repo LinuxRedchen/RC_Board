@@ -27,8 +27,9 @@
 *.epro2 binary
 
 # ---- 图片与 PDF 的 diff 无意义，标记为二进制便于 GitHub 显示 ----
-docs/images/*.png binary
-docs/images/*.jpg binary
+# 路径带 / 的规则默认锚定仓库根，加 ** 才能匹配板卡子目录
+**/docs/images/*.png binary
+**/docs/images/*.jpg binary
 
 # ---- 脚本换行符 ----
 *.py text eol=lf

@@ -19,7 +19,7 @@ desktop.ini
 *.bin
 *.elf
 *.map
-!firmware/**/release/*.bin
+!**/firmware/**/release/*.bin
 
 # ---- 压缩包（发布产物请走 Release，不入库） ----
 *.7z

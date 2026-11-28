@@ -15,7 +15,7 @@
 
 ```bash
 git clone https://github.com/LinuxRedchen/RC_Board.git
-cd <repo>/firmware/examples/io_test
+cd RC_Board/ESP32/ESP32RC-V1.2/firmware/examples/io_test
 pio run            # 编译
 pio run -t upload  # 烧录
 pio device monitor # 串口监视，115200
