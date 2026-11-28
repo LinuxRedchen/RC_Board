@@ -14,7 +14,7 @@
 ## 2. 用 PlatformIO 烧录
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/LinuxRedchen/RC_Board.git
 cd <repo>/firmware/examples/io_test
 pio run            # 编译
 pio run -t upload  # 烧录

@@ -3,8 +3,8 @@
 # 首次推送：绑定远端仓库并上传 main 分支
 #
 # 用法：
-#   tools/publish.sh LinuxRedchen/esp32rc-mainboard-v1.2
-#   tools/publish.sh https://github.com/LinuxRedchen/esp32rc-mainboard-v1.2.git
+#   tools/publish.sh LinuxRedchen/RC_Board
+#   tools/publish.sh https://github.com/LinuxRedchen/RC_Board.git
 #   tools/publish.sh <owner/repo> <分支名>        # 默认 main
 #
 # 前提：GitHub 上已经建好**空仓库**（不要勾 README / .gitignore / License）。

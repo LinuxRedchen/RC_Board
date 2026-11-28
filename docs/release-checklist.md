@@ -42,7 +42,8 @@
 
 仍需你确认：
 
-- [ ] `LICENSE` 中 `Source location` 填入仓库地址；用官方全文覆盖（见文件内说明）
+- [x] `LICENSE` 中 `Source location` 已填入仓库地址
+- [ ] `LICENSE` 用 CERN 官方全文覆盖（当前为许可声明 + 中文摘要，见文件内说明）
 - [ ] `STEERIO / RELAYIO` 用万用表/示波器实测，确定是 `IO1/IO2` 还是 `IO17/IO21`
 - [ ] `H3` 屏口 8 个信号名实测（尤其 `IO7` 是否为 BLK）
 - [ ] 板卡重量补进 `docs/hardware.md`（尺寸与孔位已从 Gerber 取得，无需再量）
@@ -61,21 +62,24 @@
 
 ---
 
-## D. 初始化仓库并推送
+## D. 仓库与发布
 
-本地已经初始化好了（分支 `main`，仓库名定为 `esp32rc-mainboard-v1.2`），剩下的是建空仓库、推送、发版。
+仓库地址：**<https://github.com/LinuxRedchen/RC_Board>**（分支 `main`，已推送）。
 
-### D1. 建空仓库
+### D1. 已完成的
 
-GitHub 上新建仓库 `esp32rc-mainboard-v1.2`，**不要**勾选 README / .gitignore / License（仓库里已经有了）。
+- [x] 本地 `git init -b main` 并完成首次提交
+- [x] 推送 `main` 到远端
+- [x] `LICENSE` 的 `Source location` 填入仓库地址
 
-### D2. 推送
+### D2. 后续改板后推送
 
 ```bash
-tools/publish.sh LinuxRedchen/esp32rc-mainboard-v1.2
+tools/publish.sh LinuxRedchen/RC_Board
 ```
 
 脚本会做：检查工作区是否干净 → 把 `owner/repo` 简写补成完整地址 → 绑定或更新 `origin` → `git push -u origin main`。
+（已经绑好 `origin` 了，日常改动其实 `git push` 就够，脚本主要给换机器或换远端时用。）
 
 > 凭据用 **Personal Access Token**（Settings → Developer settings → Personal access tokens，权限勾 `repo`），GitHub 早已不接受账号密码。
 

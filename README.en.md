@@ -54,7 +54,7 @@ firmware/            PlatformIO example
 ## Build & flash
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/LinuxRedchen/RC_Board.git
 cd firmware/examples/io_test
 pio run -t upload
 ```

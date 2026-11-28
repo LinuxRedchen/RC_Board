@@ -6,6 +6,7 @@
 ![板卡 3D 渲染](docs/images/board-3d.png)
 
 <p align="left">
+  <a href="https://github.com/LinuxRedchen/RC_Board"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-RC__Board-181717?logo=github"></a>
   <img alt="License" src="https://img.shields.io/badge/hardware-CERN--OHL--W--2.0-blue">
   <img alt="Firmware" src="https://img.shields.io/badge/firmware-MIT-green">
   <img alt="EDA" src="https://img.shields.io/badge/EDA-%E7%AB%8B%E5%88%9BEDA%20%E4%B8%93%E4%B8%9A%E7%89%88-orange">
@@ -101,7 +102,7 @@
 ### 2. 烧录固件
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/LinuxRedchen/RC_Board.git
 cd firmware/examples/io_test
 pio run -t upload
 ```
