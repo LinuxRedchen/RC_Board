@@ -12,7 +12,7 @@
 
 | # | 操作路径 | 目标文件 | 放到 | 状态 |
 | --- | --- | --- | --- | --- |
-| 1 | `文件 → 导出 → 立创EDA 源文件`（**取消勾选「加密」/ 设置密码**） | `ESP32RC-V1.2.epro2` | `hardware/source/` | ❌ 待补 |
+| 1 | `文件 → 导出 → 立创EDA 源文件`（**取消勾选「加密」/ 设置密码**） | `ESP32RC-V1.2.epro2` | `hardware/source/` | ⚠️ 已入库（加密，见 [`../hardware/source/README.md`](../hardware/source/README.md)） |
 | 2 | `文件 → 导出 → 原理图 PDF`（彩色、含位号与网络名） | `schematic-V1.2.pdf` | `hardware/schematic/` | ✅ 已入库 |
 | 3 | `文件 → 导出 → Gerber`（勾选全部层 + 钻孔，打包 ZIP） | `ESP32RC-V1.2-Gerber.zip` | `hardware/pcb/` | ✅ 已入库 |
 | 4 | `文件 → 导出 → 坐标文件（Pick and Place）` | `pick-place-V1.2.csv` | `hardware/pcb/` | ❌ 待补 |
@@ -20,7 +20,7 @@
 | 6 | `文件 → 导出 → 3D 模型（STEP）` | `ESP32RC-V1.2.step` | `hardware/3d/` | ❌ 待补 |
 | 7 | 另存 3D 预览截图（关掉右侧属性栏，尽量干净） | `board-3d.png` | `docs/images/` | ⚠️ 现为 EDA 截图 |
 
-> ⚠️ **第 1 步是关键**：当前手上的 `.epro2` 是 **AES 加密**的（内部 `project2.json`、`*.epru` 全部加密），别人下载后打不开，等于没开源。密码获取方式与重导步骤见 [`../hardware/source/README.md`](../hardware/source/README.md)。
+> ⚠️ **第 1 步仍是唯一没闭合的**：入库的 `.epro2` 是 **AES 加密**的（`project2.json`、`IMAGE/*.webp`、内层 `*.epru` 全部加密），别人下载后打不开，改不了设计。重导一份不加密的覆盖同名文件即可，步骤与验证方式见 [`../hardware/source/README.md`](../hardware/source/README.md)。
 
 ### 导出后的自检
 

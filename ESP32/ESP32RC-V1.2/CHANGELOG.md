@@ -13,6 +13,7 @@
 ### 新增
 - 原理图 PDF：`hardware/schematic/schematic-V1.2.pdf`（SCH_Schematic1，2026-11-27 更新）
 - Gerber 打板包：`hardware/pcb/ESP32RC-V1.2-Gerber.zip` + `hardware/pcb/gerber/`（17 文件，4 层 + 3 份钻孔 + 飞针）
+- 工程源文件：`hardware/source/ESP32RC-V1.2.epro2`（1.9 MiB，SHA-256 `ccb6584…`）——作者发布原件的**加密存档**，打开需密码，详见图目录内 README
 - `hardware/pcb/README.md`：叠层、实测尺寸（99.0 × 65.0 mm）、孔径统计、打样参数表、下单步骤
 - `docs/images/pcb-preview.png`：由 Gerber 直接渲染的叠层预览
 - `docs/pinout.md`：按原理图核对的逐脚定义（U2 41 脚、U20/U21/U13 排针、H3 屏口、H9 I²C、8 个功能口、按键、电源网络）
@@ -36,8 +37,8 @@
 - `U7` / `U10` / `U9` 的地线在 PCB 丝印上标 `GND`，原理图网络为 `PGND`（两者经 `R30 0Ω` 单点相连，功能等效但标注不一致）
 
 ### 待补
-- 工程源文件 `.epro2`（当前导出件为 AES 加密，需重导；密码与重导方法见 `hardware/source/README.md`）
-- BOM、坐标文件、STEP
+- **未加密**的 `.epro2`（覆盖同名文件即可；导出步骤与验证见 `hardware/source/README.md`）
+- BOM、坐标文件（Pick and Place）、STEP
 
 ---
 

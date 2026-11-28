@@ -73,7 +73,7 @@ ESP32/ESP32RC-V1.2/
 │   ├── release-checklist.md     本板发布前必做事项
 │   └── images/                  板卡图、框图、PCB 预览
 ├── hardware/
-│   ├── source/                  立创EDA 专业版工程源文件（待补）
+│   ├── source/                  立创EDA 工程源文件 ✅（加密，需密码）
 │   ├── schematic/               原理图 PDF ✅
 │   ├── pcb/                     Gerber 一键下单包 + 分层文件 ✅
 │   ├── bom/                     物料清单、坐标文件（待补）
@@ -95,7 +95,7 @@ ESP32/ESP32RC-V1.2/
 ### 2. 想改板
 
 1. 安装 **立创EDA 专业版**（EasyEDA Pro）。
-2. 打开 `hardware/source/` 下的工程文件（当前需先按 [hardware/README.md](hardware/README.md) 重新导出未加密版本）。
+2. 打开 `hardware/source/ESP32RC-V1.2.epro2`。**该文件是加密的**，需要密码——获取方式与包内结构见 [hardware/source/README.md](hardware/source/README.md)；想免密码直接改设计，按同文档导出一份不加密的覆盖它。
 3. 改动后请同步导出新的原理图 PDF 与 Gerber，见 [发布检查清单](docs/release-checklist.md)。
 
 ### 3. 烧录固件
