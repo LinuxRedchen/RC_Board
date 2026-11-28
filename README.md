@@ -65,7 +65,9 @@
 ├── LICENSE                      硬件许可（CERN-OHL-W-2.0）
 ├── LICENSE-CODE                 固件许可（MIT）
 ├── tools/
-│   └── gerber_preview.py        Gerber → PNG 渲染器（校验与出图）
+│   ├── gerber_preview.py        Gerber → PNG 渲染器（校验与出图）
+│   ├── publish.sh               绑定远端并推送 main
+│   └── release.sh               打 tag、发 Release、挂产物
 ├── hardware/
 │   ├── source/                  立创EDA 专业版工程源文件（待补）
 │   ├── schematic/               原理图 PDF ✅

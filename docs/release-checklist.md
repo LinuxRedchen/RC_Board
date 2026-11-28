@@ -63,37 +63,55 @@
 
 ## D. 初始化仓库并推送
 
+本地已经初始化好了（分支 `main`，仓库名定为 `esp32rc-mainboard-v1.2`），剩下的是建空仓库、推送、发版。
+
+### D1. 建空仓库
+
+GitHub 上新建仓库 `esp32rc-mainboard-v1.2`，**不要**勾选 README / .gitignore / License（仓库里已经有了）。
+
+### D2. 推送
+
 ```bash
-cd ESP32RC-V1.2
-
-git init
-git add .
-git commit -m "feat: 天工芯锐 ESP32 RC 一代 V1.2 主控板开源"
-
-# GitHub 上先建空仓库（不要勾选 README / .gitignore / License）
-git branch -M main
-git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-git push -u origin main
+tools/publish.sh LinuxRedchen/esp32rc-mainboard-v1.2
 ```
 
-建议仓库名：`tiangong-esp32rc` 或 `esp32rc-mainboard-v1.2`
+脚本会做：检查工作区是否干净 → 把 `owner/repo` 简写补成完整地址 → 绑定或更新 `origin` → `git push -u origin main`。
 
-### 仓库设置
+> 凭据用 **Personal Access Token**（Settings → Developer settings → Personal access tokens，权限勾 `repo`），GitHub 早已不接受账号密码。
 
-| 项 | 建议值 |
-| --- | --- |
-| Description | Open hardware: ESP32-S3 based RC mainboard for competition robots, dual battery, 6 IO ports. |
-| Topics | `esp32` `esp32-s3` `open-hardware` `easyeda` `pcb` `robot` `rc-car` `cern-ohl` |
-| License | 选 `View license`（自定义），因为硬件/固件双许可 |
-| Releases | `V1.2`，附 Gerber ZIP + 原理图 PDF 作为产物 |
+### D3. 发版
 
 ```bash
+tools/release.sh --dry-run    # 先看会做什么
+tools/release.sh              # 真发
+```
+
+脚本会做：从 `CHANGELOG.md` 抽当前版本的说明 → 打 annotated tag → 推 tag → 用 `gh` 建 Release 并挂上 Gerber 与原理图 PDF。
+没装 `gh` 时会打印安装命令和纯网页的操作步骤，照着点也行。
+
+### 手动命令（脚本不好用时的兜底）
+
+```bash
+git ls-remote --get-url origin
+git push -u origin main
+
+git tag -a v1.2 -m "Release v1.2"
+git push origin v1.2
 gh release create v1.2 \
   hardware/pcb/ESP32RC-V1.2-Gerber.zip \
   hardware/schematic/schematic-V1.2.pdf \
   --title "V1.2 首版开源" \
   --notes-file CHANGELOG.md
 ```
+
+### 仓库设置
+
+| 项 | 建议值 |
+| --- | --- |
+| Description | Open hardware: ESP32-S3 based RC mainboard for competition robots, dual battery, 5 power rails, 8 IO ports, 99×65 mm 4-layer PCB. |
+| Topics | `esp32` `esp32-s3` `open-hardware` `easyeda` `pcb` `robot` `rc-car` `cern-ohl` |
+| License | 选 `View license`（自定义），因为硬件/固件双许可 |
+| Releases | `V1.2`，附 Gerber ZIP + 原理图 PDF 作为产物 |
 
 ---
 
