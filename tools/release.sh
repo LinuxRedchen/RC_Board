@@ -53,8 +53,9 @@ done
 info "将上传：${ASSETS[*]}"
 
 # ---- 3. 从 CHANGELOG 抽本次版的说明 ----
-NOTES="$(mktemp)"
-trap 'rm -f "$NOTES"' EXIT
+# 说明文件放在 .git/ 里：不进版本库，也避免在 Windows 上操作系统临时目录
+NOTES=".git/release-notes-${VERSION}.md"
+trap 'rm -f "$NOTES" 2>/dev/null || true' EXIT
 awk '/^## \[/{n++} n==1 && /^---$/{exit} n==1' CHANGELOG.md > "$NOTES"
 if [[ ! -s "$NOTES" ]]; then
   printf '\033[33m! CHANGELOG 里没找到版本小节，用默认说明\033[0m\n'
@@ -66,7 +67,7 @@ if git rev-parse --verify "refs/tags/$VERSION" >/dev/null 2>&1; then
   info "tag $VERSION 已存在，跳过创建"
 else
   run git tag -a "$VERSION" -m "Release $VERSION"
-  ok "已创建 tag $VERSION"
+  [[ $DRY_RUN -eq 1 ]] || ok "已创建 tag $VERSION"
 fi
 run git push origin "$VERSION"
 
