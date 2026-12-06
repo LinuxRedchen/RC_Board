@@ -31,7 +31,7 @@
 | Display | `U16` 0.96″ OLED on I²C (IO10 / IO11) |
 | Power | 12 V in → 2× SCT2450 buck (5 V, servo 5 V) → 2× ME6217 LDO (3.3 V, module 3.3 V) — 5 rails |
 | Servos | `H6` / `H7` on a dedicated `STEER_5V` rail (IO21 / IO14) |
-| Fabrication | 4 layers, 1.6 mm, 1 oz copper, min trace 0.25 mm, vias Ø0.8/Ø1.5 mm |
+| Fabrication | 4 layers, 1.6 mm, 1 oz copper, min trace 0.2032 mm (8 mil), 207 vias Ø0.305–Ø0.8 mm |
 
 ## Block diagram
 
@@ -56,6 +56,15 @@ hardware/     source (.epro2, unencrypted) / schematic / pcb / bom / 3d
 firmware/     PlatformIO example (pinout self-test)
 ```
 
+## Order the PCB
+
+The fabrication files are ready — no need to open the project:
+
+1. Download [`hardware/pcb/ESP32RC-Car-V1.0-Gerber.zip`](hardware/pcb/ESP32RC-Car-V1.0-Gerber.zip) (687 KB, 17 files).
+2. Upload it on the JLCPCB order page (`Upload Gerber file`).
+3. Use the parameters in the [fabrication notes](hardware/pcb/README.md): **4 layers / 1.6 mm / 1 oz / ENIG / 100% flying probe**.
+4. Glance at the [Gerber render](hardware/pcb/gerber-preview.png) to confirm the layer count before paying.
+
 ## Build & flash
 
 ```bash
@@ -79,7 +88,8 @@ pio device monitor
 | `U8` (USB-UART) model not annotated in the project | ⚠️ Likely CH343P; check the physical marking |
 | `Q2`, `D11` models not annotated | ⚠️ To be filled in |
 | Type-C / `USB1` / `U8` share `USB_DP/DN` | ⚠️ Behaviour with both plugged in is untested |
-| Gerber, STEP, schematic PDF | ❌ Pending export |
+| 2 of the Ø2.5 NPTH holes sit outside the board outline | ⚠️ Known EasyEDA export quirk, harmless — see [fabrication notes](hardware/pcb/README.md) |
+| STEP, schematic PDF, pick-and-place | ❌ Pending export |
 
 ## License
 

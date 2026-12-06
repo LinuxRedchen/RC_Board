@@ -46,7 +46,7 @@ Get-FileHash ESP32RC-Car-V1.0.epro2 -Algorithm SHA256
 
 ## 从工程里重新导出产物
 
-`hardware/` 下还缺 Gerber、原理图 PDF、STEP 和坐标文件，都从这个包导出即可：
+`hardware/` 下还缺原理图 PDF、STEP 和坐标文件（Gerber 已入库），都从这个包导出即可：
 
 | 产物 | 菜单路径 | 目标位置 |
 | --- | --- | --- |

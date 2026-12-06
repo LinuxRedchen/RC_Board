@@ -37,7 +37,7 @@
 | 手柄 | `USB3` USB-A，2.4G 接收器走 ESP32 原生 USB（IO19/IO20），5 V 经 `U9` 限流开关（IO8 使能） |
 | 调试 | `U13` Type-C + `U8` USB 转串口 + `U1` 自动下载电路 |
 | 按键 | `SW4/SW7/SW8/SW5` = KEY1–4（IO4/5/6/7），`SW3`=BOOT，`EN1`=复位 |
-| 工艺 | 4 层，1.6 mm，1 oz 铜，最小线宽 0.25 mm，过孔 Ø0.8/Ø1.5 mm |
+| 工艺 | 4 层，1.6 mm，1 oz 铜，最细 0.2032 mm（8 mil），207 个过孔 Ø0.305–Ø0.8 mm |
 
 ## 功能框图
 
@@ -68,7 +68,7 @@ ESP32RC-Car-V1.0/
 ├── hardware/
 │   ├── source/                  立创EDA 工程源文件（未加密）
 │   ├── schematic/               （待导出 PDF）
-│   ├── pcb/                     （待导出 Gerber）
+│   ├── pcb/                     ✅ 可直接下单的 Gerber + 渲染预览 + 下单参数
 │   ├── bom/                     BOM + 完整网络表
 │   └── 3d/                      （待导出 STEP）
 └── firmware/
@@ -77,13 +77,24 @@ ESP32RC-Car-V1.0/
 
 ## 快速开始
 
-### 1. 看硬件
+### 1. 直接打板
+
+打板文件已就绪，**不需要打开工程**：
+
+1. 下载 [`hardware/pcb/ESP32RC-Car-V1.0-Gerber.zip`](hardware/pcb/ESP32RC-Car-V1.0-Gerber.zip)（687 KB，17 个文件）。
+2. 嘉立创下单页 → `上传 Gerber 文件` → 选这个 ZIP。
+3. 参数照 [打板说明](hardware/pcb/README.md#下单参数嘉立创照填即可) 填：**4 层 / 1.6 mm / 1 oz / 沉金 / 飞针 100%**。
+4. 下单前扫一眼 [Gerber 渲染预览](hardware/pcb/gerber-preview.png)，确认层数没导错。
+
+> 想先看板子长什么样，[`hardware/pcb/gerber-preview.png`](hardware/pcb/gerber-preview.png) 是直接由本目录 Gerber 渲染的，不是效果图。
+
+### 2. 看硬件 / 改设计
 
 1. 安装 **立创EDA 专业版**（EasyEDA Pro 4.1 及以上）。
 2. 打开 [`hardware/source/ESP32RC-Car-V1.0.epro2`](hardware/source/ESP32RC-Car-V1.0.epro2)（**未加密**，直接能打开）。
-3. 改完记得重新导出 Gerber 与原理图 PDF，见 [发布清单](docs/release-checklist.md)。
+3. 改完重新导出 Gerber 时，按 [发布清单](docs/release-checklist.md) A 节替换 `hardware/pcb/` 里的文件。
 
-### 2. 烧固件
+### 3. 烧固件
 
 ```bash
 git clone https://github.com/LinuxRedchen/RC_Board.git
@@ -92,7 +103,7 @@ pio run -t upload
 pio device monitor
 ```
 
-### 3. 上电顺序
+### 4. 上电顺序
 
 先接 12 V（`DC2` 或 `KF301` 端子），再按 `U6` 开关。五颗指示灯会依次亮：电源（12 V）→ 5V → 主控（3.3 V）→ 外设 → 舵机。
 **首次上电不要插电机**，先用串口确认 `+12V_PROC` 与 3.3 V 正常。
@@ -111,7 +122,8 @@ pio device monitor
 | `U8`（USB 转串口）型号未在工程中标注 | ⚠️ 按封装疑似 CH343P，装机前以实物丝印为准 |
 | `Q2`、`D11` 型号未标注 | ⚠️ 需补 |
 | Type-C / USB-A(`USB1`) / `U8` 共用 `USB_DP/DN` | ⚠️ 同时插两个口的行为未实测 |
-| Gerber、STEP、原理图 PDF | ❌ 待导出 |
+| 非金属化孔文件有 2 个 Ø2.5 孔落在板框外 | ⚠️ 立创一键导出的已知现象，不影响成品，见 [打板说明](hardware/pcb/README.md#三个一定要知道的点) |
+| STEP、原理图 PDF、坐标文件 | ❌ 待导出 |
 | BOM 中 8 行「型号未标注」 | ⚠️ 采购前需补齐 |
 
 ## 团队

@@ -12,16 +12,16 @@
 | --- | --- | --- | --- | --- |
 | 1 | `文件 → 导出 → 立创EDA 源文件`（**不要勾选加密**） | `ESP32RC-Car-V1.0.epro2` | `hardware/source/` | ✅ 已入库（未加密） |
 | 2 | `文件 → 导出 → 原理图 PDF`（彩色、含位号与网络名） | `schematic-V1.0.pdf` | `hardware/schematic/` | ❌ 待导出 |
-| 3 | `文件 → 导出 → Gerber`（全部层 + 钻孔，打包 ZIP） | `ESP32RC-Car-V1.0-Gerber.zip` | `hardware/pcb/` | ❌ 待导出 |
+| 3 | `制造 → 一键 PCB 制造文件`（全部层 + 钻孔，打包 ZIP） | `ESP32RC-Car-V1.0-Gerber.zip` | `hardware/pcb/` | ✅ 已入库（687 KB / 17 文件，参数见 `pcb/README.md`） |
 | 4 | `文件 → 导出 → 坐标文件（Pick and Place）` | `pick-place-V1.0.csv` | `hardware/pcb/` | ❌ 待导出 |
 | 5 | `文件 → 导出 → 3D 模型（STEP）` | `ESP32RC-Car-V1.0.step` | `hardware/3d/` | ❌ 待导出 |
 
-> 第 1 步已完成：仓库里的 `.epro2` 是**未加密**版本，别人下载后能直接打开改设计（52 MB 的加密包和它的区别只在加不加密）。
+> 第 1、3 步已完成：`.epro2` 是**未加密**版本，Gerber 已入库并实测过板框、线宽、孔径，改板后只需替换 Gerber 与坐标文件。
 
 导出后自检：
 
 - [ ] `schematic-V1.0.pdf` 放大 200% 仍能看清位号与网络名
-- [ ] Gerber ZIP 里层数与层名正确（顶层 / 内层 ×2 / 底层 / 丝印 / 阻焊 / 钢网 / 钻孔）
+- [x] Gerber ZIP 里层数与层名正确（顶层 / 内层 ×2 / 底层 / 丝印 / 阻焊 / 钢网 / 钻孔）—— 已用 `tools/gerber_preview.py` 渲染核对，见 `hardware/pcb/gerber-preview.png`
 - [ ] 坐标文件元件数量与 BOM 一致（158 个）
 - [ ] STEP 打开后板框尺寸约 99.9 × 76.1 mm
 
@@ -80,6 +80,6 @@ gh release create $TAG \
 
 ## E. 还没闭合的
 
-- [ ] Gerber / 坐标文件 / STEP / 原理图 PDF（都在 A 节）
+- [ ] 坐标文件 / STEP / 原理图 PDF（都在 A 节；Gerber 已完成）
 - [ ] BOM 的 8 处未标注型号
 - [ ] 仓库 About 的 Description 与 Topics 需要补上这块板的关键词（`esp32-s3` `motor-driver` `at8236` `robot-car`）
