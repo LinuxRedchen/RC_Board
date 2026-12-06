@@ -19,23 +19,29 @@
 | 系列 | 板卡 | 版本 | 主控 | 尺寸 | 状态 |
 | --- | --- | --- | --- | --- | --- |
 | **ESP32** | [ESP32RC 一代主控板](ESP32/ESP32RC-V1.2/) | V1.2 | ESP32-S3 | 99 × 65 mm | ✅ 可打板 |
+| **ESP32** | [ESP32RC Car 驱控一体](ESP32/ESP32RC-Car-V1.0/) | V1.0 | ESP32-S3 | 99.9 × 76.1 mm | ✅ 可打板 |
 | **STM32** | — | — | — | — | 🚧 规划中 |
 
 > 状态含义：✅ 已打样验证、Gerber 可直接下单 · 🚧 设计中 · 📦 已归档（仅存档，不再维护）
 
-![ESP32RC V1.2](ESP32/ESP32RC-V1.2/docs/images/board-3d.png)
+| | |
+| --- | --- |
+| ![ESP32RC V1.2](ESP32/ESP32RC-V1.2/docs/images/board-3d.png) | ![ESP32RC Car V1.0](ESP32/ESP32RC-Car-V1.0/docs/images/pcb-preview.png) |
+| ESP32RC 一代主控板 V1.2 | ESP32RC Car 驱控一体 V1.0 |
 
 ## 仓库怎么组织
 
 ```
 RC_Board/
 ├── ESP32/                          芯片系列（一级目录 = 系列）
-│   └── ESP32RC-V1.2/               一块板 = 一个目录
-│       ├── README.md               板卡说明、特性、复刻须知
-│       ├── CHANGELOG.md            这块板的版本历史
-│       ├── docs/                   硬件说明、引脚定义、上手、发布清单
-│       ├── hardware/               source / schematic / pcb / bom / 3d
-│       └── firmware/               这块板的固件示例
+│   ├── README.md                   系列索引
+│   ├── ESP32RC-V1.2/               一块板 = 一个目录（主控板）
+│   │   ├── README.md               板卡说明、特性、复刻须知
+│   │   ├── CHANGELOG.md            这块板的版本历史
+│   │   ├── docs/                   硬件说明、引脚定义、上手、发布清单
+│   │   ├── hardware/               source / schematic / pcb / bom / 3d
+│   │   └── firmware/               这块板的固件示例
+│   └── ESP32RC-Car-V1.0/           同结构（驱控一体）
 ├── STM32/                          预留：后续 STM32 系列放这里
 ├── docs/                           仓库级文档（目录规范、新增板卡流程）
 ├── tools/                          仓库级脚本（发布、Gerber 渲染）
@@ -52,9 +58,10 @@ RC_Board/
 | 我想… | 去哪里 |
 | --- | --- |
 | 直接打板复刻 | [ESP32RC-V1.2 › 快速开始](ESP32/ESP32RC-V1.2/README.md#快速开始) → 下载 `hardware/pcb/ESP32RC-V1.2-Gerber.zip` |
-| 查某个引脚接哪 | [ESP32RC-V1.2 › 引脚定义](ESP32/ESP32RC-V1.2/docs/pinout.md) |
-| 看电源架构 | [ESP32RC-V1.2 › 硬件说明](ESP32/ESP32RC-V1.2/docs/hardware.md) |
-| 烧个固件试试 | [ESP32RC-V1.2 › 快速上手](ESP32/ESP32RC-V1.2/docs/getting-started.md) |
+| 做驱控一体的车 | [ESP32RC Car V1.0 › 快速开始](ESP32/ESP32RC-Car-V1.0/README.md#快速开始) |
+| 查某个引脚接哪 | [V1.2 引脚](ESP32/ESP32RC-V1.2/docs/pinout.md) · [Car V1.0 引脚](ESP32/ESP32RC-Car-V1.0/docs/pinout.md) |
+| 看电源架构 | [V1.2 硬件说明](ESP32/ESP32RC-V1.2/docs/hardware.md) · [Car V1.0 硬件说明](ESP32/ESP32RC-Car-V1.0/docs/hardware.md) |
+| 烧个固件试试 | [V1.2 快速上手](ESP32/ESP32RC-V1.2/docs/getting-started.md) · [Car V1.0 快速上手](ESP32/ESP32RC-Car-V1.0/docs/getting-started.md) |
 | 改板并重新发布 | [目录规范](docs/repo-structure.md) + `tools/publish.sh` / `tools/release.sh` |
 
 ## 仓库级工具

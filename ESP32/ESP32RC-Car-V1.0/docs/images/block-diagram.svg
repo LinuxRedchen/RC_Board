@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" width="920" height="600" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6b82"/>
+    </marker>
+    <marker id="arD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b8865c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="600" fill="#ffffff"/>
+
+  <!-- 分区线 -->
+  <line x1="20" y1="176" x2="900" y2="176" stroke="#e3e8ef"/>
+  <line x1="20" y1="392" x2="900" y2="392" stroke="#e3e8ef"/>
+  <text x="20" y="24" font-size="13" font-weight="600" fill="#2f3b4d">① 电源</text>
+  <text x="20" y="198" font-size="13" font-weight="600" fill="#2f3b4d">② 控制与驱动</text>
+  <text x="20" y="414" font-size="13" font-weight="600" fill="#2f3b4d">③ 外部接口</text>
+
+  <!-- ===== ① 电源 ===== -->
+  <g>
+    <rect x="24" y="40" width="128" height="52" rx="7" fill="#fdf6f4" stroke="#e0b4a8"/>
+    <text x="88" y="61" font-size="12.5" text-anchor="middle" fill="#8c3b28" font-weight="600">12 V 输入</text>
+    <text x="88" y="79" font-size="10.5" text-anchor="middle" fill="#a36a58">DC 座 / 5.0 端子</text>
+
+    <rect x="176" y="40" width="132" height="52" rx="7" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="242" y="61" font-size="12.5" text-anchor="middle" fill="#2f3b4d" font-weight="600">保护</text>
+    <text x="242" y="79" font-size="10.5" text-anchor="middle" fill="#65758c">F1 保险丝 · D2 SS34</text>
+
+    <rect x="332" y="40" width="112" height="52" rx="7" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="388" y="61" font-size="12.5" text-anchor="middle" fill="#2f3b4d" font-weight="600">电源开关</text>
+    <text x="388" y="76" font-size="10.5" text-anchor="middle" fill="#65758c">U6 · Q2 · Q14</text><text x="388" y="90" font-size="10" text-anchor="middle" fill="#a06a3c">→ +12V_PROC</text>
+
+    <rect x="468" y="40" width="200" height="52" rx="7" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="568" y="61" font-size="12.5" text-anchor="middle" fill="#2f3b4d" font-weight="600">U14 / U19 · SCT2450 ×2</text>
+    <text x="568" y="79" font-size="10.5" text-anchor="middle" fill="#65758c">12 V → VCC_5V / STEER_5V</text>
+
+    <rect x="692" y="40" width="204" height="52" rx="7" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="794" y="61" font-size="12.5" text-anchor="middle" fill="#2f3b4d" font-weight="600">U1 / U22 · ME6217 ×2</text>
+    <text x="794" y="79" font-size="10.5" text-anchor="middle" fill="#65758c">5 V → VCC_3V3 / 3V3_POWER</text>
+
+    <g stroke="#5b6b82" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+      <path d="M152 66 H172"/><path d="M308 66 H328"/>
+      <path d="M444 66 H464"/><path d="M668 66 H688"/>
+    </g>
+
+
+    <rect x="24" y="120" width="872" height="46" rx="6" fill="#f2f6fb" stroke="#dbe4f0"/>
+    <text x="38" y="139" font-size="11" fill="#2f5c96">四条电源轨：+12V_PROC（电机）· VCC_5V（外设 / 循迹 / USB）· STEER_5V（舵机）· VCC_3V3 与 3V3_POWER（逻辑）</text>
+    <text x="38" y="156" font-size="11" fill="#2f5c96">三地单点共地：PGND / DGND / SGND 各经 0 Ω 电阻汇到 BGND（电池地）</text>
+  </g>
+
+  <!-- ===== ② 控制与驱动 ===== -->
+  <g>
+    <rect x="24" y="212" width="196" height="94" rx="8" fill="#eef4fd" stroke="#9dbbe4"/>
+    <text x="122" y="236" font-size="13" text-anchor="middle" fill="#1f4e8c" font-weight="600">U5 ESP32-S3</text>
+    <text x="122" y="255" font-size="11" text-anchor="middle" fill="#2f5c96">WROOM-1 · N16R8</text>
+    <text x="122" y="273" font-size="10.5" text-anchor="middle" fill="#5a7291">2.4 GHz · 板载天线</text>
+    <text x="122" y="291" font-size="10.5" text-anchor="middle" fill="#5a7291">原生 USB：IO19 / IO20</text>
+
+    <rect x="264" y="212" width="182" height="94" rx="8" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="355" y="236" font-size="12.5" text-anchor="middle" fill="#2f3b4d" font-weight="600">U15 74LVC245</text>
+    <text x="355" y="255" font-size="10.5" text-anchor="middle" fill="#65758c">4 路 PWM 电平隔离</text>
+    <text x="355" y="273" font-size="10.5" text-anchor="middle" fill="#65758c">IO1 / IO2 / IO41 / IO42</text>
+    <text x="355" y="291" font-size="10.5" text-anchor="middle" fill="#65758c">→ M1/M2 PWM</text>
+
+    <rect x="490" y="212" width="190" height="94" rx="8" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="585" y="236" font-size="12.5" text-anchor="middle" fill="#2f3b4d" font-weight="600">U10 / U11 AT8236</text>
+    <text x="585" y="255" font-size="10.5" text-anchor="middle" fill="#65758c">双路直流有刷 · 峰值 6 A</text>
+    <text x="585" y="273" font-size="10.5" text-anchor="middle" fill="#65758c">VM = +12V_PROC</text>
+    <text x="585" y="291" font-size="10.5" text-anchor="middle" fill="#65758c">OUT → M1O1/2、M2O1/2</text>
+
+    <rect x="724" y="212" width="172" height="94" rx="8" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="810" y="236" font-size="12.5" text-anchor="middle" fill="#2f3b4d" font-weight="600">串口与自动下载</text>
+    <text x="810" y="255" font-size="10.5" text-anchor="middle" fill="#65758c">U13 Type-C · USB1</text>
+    <text x="810" y="273" font-size="10.5" text-anchor="middle" fill="#65758c">U8 USB-UART</text>
+    <text x="810" y="291" font-size="10.5" text-anchor="middle" fill="#65758c">Q1 UMH3N</text>
+
+    <rect x="24" y="320" width="196" height="52" rx="7" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="122" y="341" font-size="12" text-anchor="middle" fill="#2f3b4d" font-weight="600">按键与复位</text>
+    <text x="122" y="359" font-size="10.5" text-anchor="middle" fill="#65758c">KEY1–4 · BOOT · EN</text>
+
+    <rect x="264" y="320" width="182" height="52" rx="7" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="355" y="341" font-size="12" text-anchor="middle" fill="#2f3b4d" font-weight="600">板载 IMU</text>
+    <text x="355" y="359" font-size="10.5" text-anchor="middle" fill="#65758c">U12 LSM6DSR · SPI</text>
+
+    <rect x="490" y="320" width="190" height="52" rx="7" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="585" y="341" font-size="12" text-anchor="middle" fill="#2f3b4d" font-weight="600">板载 OLED</text>
+    <text x="585" y="359" font-size="10.5" text-anchor="middle" fill="#65758c">U16 · IO10 / IO11</text>
+
+    <rect x="724" y="320" width="172" height="52" rx="7" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="810" y="341" font-size="12" text-anchor="middle" fill="#2f3b4d" font-weight="600">指示灯</text>
+    <text x="810" y="359" font-size="10.5" text-anchor="middle" fill="#65758c">电源 / 主控 / 5V / 舵机 / 外设</text>
+
+    <g stroke="#5b6b82" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+      <path d="M220 258 H260"/>
+      <path d="M446 258 H486"/>
+      <path d="M680 258 H720"/>
+      <path d="M122 306 V316"/>
+      <path d="M355 306 V316"/>
+      <path d="M585 306 V316"/>
+      <path d="M810 306 V316"/>
+    </g>
+  </g>
+
+  <!-- ===== ③ 外部接口 ===== -->
+  <g font-size="11">
+    <rect x="24" y="436" width="150" height="62" rx="7" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="99" y="458" font-size="12" text-anchor="middle" fill="#2f3b4d" font-weight="600">电机 A / B</text>
+    <text x="99" y="475" text-anchor="middle" fill="#65758c">H4 / H5 · 6 pin</text>
+    <text x="99" y="490" text-anchor="middle" fill="#8a97a8">M1O1/2 · VM · E1A/B</text>
+
+    <rect x="186" y="436" width="124" height="62" rx="7" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="248" y="458" font-size="12" text-anchor="middle" fill="#2f3b4d" font-weight="600">舵机 ×2</text>
+    <text x="248" y="475" text-anchor="middle" fill="#65758c">H6 / H7 · 3 pin</text>
+    <text x="248" y="490" text-anchor="middle" fill="#8a97a8">IO21 · IO14</text>
+
+    <rect x="322" y="436" width="130" height="62" rx="7" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="387" y="458" font-size="12" text-anchor="middle" fill="#2f3b4d" font-weight="600">编码器电平</text>
+    <text x="387" y="475" text-anchor="middle" fill="#65758c">H8 · 3 pin 选择</text>
+    <text x="387" y="490" text-anchor="middle" fill="#8a97a8">3V3 / VM / 5V</text>
+
+    <rect x="464" y="436" width="124" height="62" rx="7" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="526" y="458" font-size="12" text-anchor="middle" fill="#2f3b4d" font-weight="600">循迹</text>
+    <text x="526" y="475" text-anchor="middle" fill="#65758c">P1 · 8 pin</text>
+    <text x="526" y="490" text-anchor="middle" fill="#8a97a8">IO12/35/36/37/38/45</text>
+
+    <rect x="600" y="436" width="112" height="62" rx="7" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="656" y="458" font-size="12" text-anchor="middle" fill="#2f3b4d" font-weight="600">红外</text>
+    <text x="656" y="475" text-anchor="middle" fill="#65758c">H2 · 4 pin</text>
+    <text x="656" y="490" text-anchor="middle" fill="#8a97a8">IO3 / IO13</text>
+
+    <rect x="724" y="436" width="94" height="62" rx="7" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="771" y="458" font-size="12" text-anchor="middle" fill="#2f3b4d" font-weight="600">IMU 外接</text>
+    <text x="771" y="475" text-anchor="middle" fill="#65758c">H3 · 7 pin</text>
+    <text x="771" y="490" text-anchor="middle" fill="#8a97a8">SPI</text>
+
+    <rect x="830" y="436" width="66" height="62" rx="7" fill="#f7f9fc" stroke="#cfd8e6"/>
+    <text x="863" y="458" font-size="12" text-anchor="middle" fill="#2f3b4d" font-weight="600">手柄</text>
+    <text x="863" y="475" text-anchor="middle" fill="#65758c">USB3</text>
+
+    <line x1="20" y1="424" x2="900" y2="424" stroke="#eef1f6"/>
+  </g>
+
+  <text x="24" y="536" font-size="10.5" fill="#8a97a8">电源扩展：H1（4×3V3）· H9（4×5V）· H10（4×GND）　　板卡 99.9 × 76.1 mm，四层 1.6 mm，1 oz 铜</text>
+  <text x="24" y="556" font-size="10.5" fill="#8a97a8">本图依据工程文件的原理图与网络表绘制；各接头的逐脚定义见 docs/pinout.md</text>
+</svg>

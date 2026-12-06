@@ -19,23 +19,29 @@
 | Family | Board | Version | MCU | Size | Status |
 | --- | --- | --- | --- | --- | --- |
 | **ESP32** | [ESP32RC Mainboard](ESP32/ESP32RC-V1.2/) | V1.2 | ESP32-S3 | 99 × 65 mm | ✅ Ready to fabricate |
+| **ESP32** | [ESP32RC Car Drive+Control](ESP32/ESP32RC-Car-V1.0/) | V1.0 | ESP32-S3 | 99.9 × 76.1 mm | ✅ Ready to fabricate |
 | **STM32** | — | — | — | — | 🚧 Planned |
 
 > ✅ fabricated and verified, Gerber ready to order · 🚧 in design · 📦 archived (kept for reference only)
 
-![ESP32RC V1.2](ESP32/ESP32RC-V1.2/docs/images/board-3d.png)
+| | |
+| --- | --- |
+| ![ESP32RC V1.2](ESP32/ESP32RC-V1.2/docs/images/board-3d.png) | ![ESP32RC Car V1.0](ESP32/ESP32RC-Car-V1.0/docs/images/pcb-preview.png) |
+| ESP32RC Mainboard V1.2 | ESP32RC Car Drive+Control V1.0 |
 
 ## How the repo is organised
 
 ```
 RC_Board/
 ├── ESP32/                          chip family (level 1 = family)
-│   └── ESP32RC-V1.2/               one board per directory
-│       ├── README.md               features, usage, build notes
-│       ├── CHANGELOG.md            history of this board
-│       ├── docs/                   hardware notes, pinout, bring-up, release checklist
-│       ├── hardware/               source / schematic / pcb / bom / 3d
-│       └── firmware/               firmware examples for this board
+│   ├── README.md                   family index
+│   ├── ESP32RC-V1.2/               one board per directory (mainboard)
+│   │   ├── README.md               features, usage, build notes
+│   │   ├── CHANGELOG.md            history of this board
+│   │   ├── docs/                   hardware notes, pinout, bring-up, release checklist
+│   │   ├── hardware/               source / schematic / pcb / bom / 3d
+│   │   └── firmware/               firmware examples for this board
+│   └── ESP32RC-Car-V1.0/           same layout (drive + control board)
 ├── STM32/                          reserved for the STM32 family
 ├── docs/                           repo-level docs (structure, adding a board)
 ├── tools/                          repo-level scripts (release, Gerber rendering)
@@ -52,9 +58,10 @@ RC_Board/
 | I want to… | Go to |
 | --- | --- |
 | Fabricate a board | [ESP32RC-V1.2 › quick start](ESP32/ESP32RC-V1.2/README.en.md#build--flash) → grab `hardware/pcb/ESP32RC-V1.2-Gerber.zip` |
-| Look up a pin | [Pinout](ESP32/ESP32RC-V1.2/docs/pinout.md) |
-| Understand the power tree | [Hardware notes](ESP32/ESP32RC-V1.2/docs/hardware.md) |
-| Flash something | [Getting started](ESP32/ESP32RC-V1.2/docs/getting-started.md) |
+| Build a drive + control car | [ESP32RC Car V1.0 › build & flash](ESP32/ESP32RC-Car-V1.0/README.en.md#build--flash) |
+| Look up a pin | [V1.2 pinout](ESP32/ESP32RC-V1.2/docs/pinout.md) · [Car V1.0 pinout](ESP32/ESP32RC-Car-V1.0/docs/pinout.md) |
+| Understand the power tree | [V1.2 notes](ESP32/ESP32RC-V1.2/docs/hardware.md) · [Car V1.0 notes](ESP32/ESP32RC-Car-V1.0/docs/hardware.md) |
+| Flash something | [V1.2 getting started](ESP32/ESP32RC-V1.2/docs/getting-started.md) · [Car V1.0 getting started](ESP32/ESP32RC-Car-V1.0/docs/getting-started.md) |
 | Modify and re-release | [Structure](docs/repo-structure.md) + `tools/publish.sh` / `tools/release.sh` |
 
 ## Repo-level tools

@@ -8,6 +8,28 @@
 
 ---
 
+## [2026-12-06]
+
+### 新增
+
+- 新增板卡 **[ESP32RC-Car-V1.0](ESP32/ESP32RC-Car-V1.0/)**（ESP32-S3，99.9 × 76.1 mm 四层板，158 个元件）：Car 系列首块**驱控一体**板，双路 AT8236 电机驱动 + 双路编码器接口 + 双舵机 + 6 路循迹 + 板载 LSM6DSR IMU + 0.96″ OLED + 红外收发 + 手柄 USB 口
+- `ESP32/ESP32RC-Car-V1.0/docs/`：`pinout.md`（41 脚模组表 + H4/H5 电机编码器 + 传感器 + 舵机 + 按键 + 电源网络速查）、`hardware.md`（叠层、5 条电源轨、三地单点共地）、`getting-started.md`（PlatformIO / Arduino IDE / 下载模式）、`release-checklist.md`
+- `ESP32/ESP32RC-Car-V1.0/hardware/`：未加密工程源文件 `ESP32RC-Car-V1.0.epro2`、`BOM-ESP32RC-Car-V1.0.csv`（73 行 / 158 元件）、`netlist-ESP32RC-Car-V1.0.csv`（107 网络）
+- `ESP32/ESP32RC-Car-V1.0/docs/images/`：PCB 预览、原理图 4 页（主控 / 电源 / 驱动 / 引脚）、手绘功能框图 SVG
+- `ESP32/ESP32RC-Car-V1.0/firmware/examples/pinout_test/`：引脚自检例程（I²C 扫 OLED、读 IMU `WHO_AM_I`、按键 / 编码器 / 循迹状态打印，可选电机与舵机测试）
+
+### 变更
+
+- 根 `README.md` / `README.en.md`、`ESP32/README.md` 的板卡索引补入 Car 板一行，目录树同步为「一系列、多板卡」
+- 根 README 顶部外观图改为双板并排
+
+### 说明
+
+- 与 V1.2 的加密工程包不同，Car 板的 `.epro2` **未加密**，拿到即可打开修改，无需密码
+- Car 板暂缺 Gerber、原理图 PDF、STEP、坐标文件，导出步骤见 `hardware/source/README.md`
+
+---
+
 ## [2026-11-28]
 
 ### 新增
